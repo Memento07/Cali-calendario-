@@ -1,1 +1,1032 @@
 
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#d8c49c">
+<title>Calia Limited Edition</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&display=swap');
+
+:root {
+  --ink:#63372d;
+  --red:#92372f;
+  --paper:#ead8b4;
+  --gold:#c49b4c;
+  --green:#294b39;
+}
+
+* { box-sizing:border-box; }
+
+html,body {
+  margin:0;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+}
+
+body {
+  background:#d8c49c;
+  color:var(--ink);
+  font-family:'Cormorant Garamond',serif;
+}
+
+button { font:inherit; }
+
+.screen {
+  display:none;
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  align-items:center;
+  justify-content:center;
+}
+
+.screen.active {
+  display:flex;
+  animation:screenIn .7s ease both;
+}
+
+@keyframes screenIn {
+  from {opacity:0}
+  to {opacity:1}
+}
+
+/* SFONDO ESTESO CON LA STESSA ILLUSTRAZIONE */
+
+.art-stage {
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#d8c49c;
+}
+
+.art-backdrop {
+  position:absolute;
+  inset:-35px;
+  width:calc(100% + 70px);
+  height:calc(100% + 70px);
+  object-fit:cover;
+  filter:blur(27px) brightness(.78);
+  opacity:.8;
+  transform:scale(1.05);
+}
+
+.art-image {
+  position:relative;
+  z-index:1;
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  object-position:center;
+  user-select:none;
+  -webkit-user-drag:none;
+}
+
+.art-stage img {
+  pointer-events:none;
+}
+
+/* AREE CLICCABILI INVISIBILI: NESSUN NUOVO PULSANTE */
+
+.hotspot {
+  position:absolute;
+  z-index:10;
+  border:0;
+  padding:0;
+  background:transparent;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+
+.hotspot:focus-visible {
+  outline:2px dashed #d5ad63;
+  outline-offset:3px;
+}
+
+/* INGRESSO */
+
+#intro .art-image {
+  animation:imageIn 1.3s ease both;
+}
+
+@keyframes imageIn {
+  from {opacity:0}
+  to {opacity:1}
+}
+
+/* La scritta è già nell'immagine.
+   Qui rendiamo cliccabile soltanto la sua area. */
+
+#discoverHotspot {
+  left:32%;
+  top:65%;
+  width:36%;
+  height:15%;
+  opacity:0;
+  pointer-events:none;
+}
+
+#discoverHotspot.ready {
+  animation:hotspotReady .7s ease forwards;
+  pointer-events:auto;
+}
+
+@keyframes hotspotReady {
+  to {opacity:1}
+}
+
+/* COPERTINA */
+
+#advanceHotspot {
+  left:35%;
+  top:77%;
+  width:30%;
+  height:17%;
+  opacity:0;
+  pointer-events:none;
+}
+
+#advanceHotspot.ready {
+  animation:hotspotReady .7s ease forwards;
+  pointer-events:auto;
+}
+
+/* LETTERA: SOLO IMMAGINE ORIGINALE */
+
+#letterStage {
+  position:absolute;
+  inset:0;
+}
+
+#letterImage {
+  position:absolute;
+  z-index:1;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  object-position:center;
+}
+
+#letterHotspot {
+  z-index:5;
+  left:33%;
+  top:79%;
+  width:34%;
+  height:18%;
+  opacity:0;
+  pointer-events:none;
+}
+
+#letterHotspot.ready {
+  animation:hotspotReady .7s ease forwards;
+  pointer-events:auto;
+}
+
+/* CALENDARIO */
+
+.calendar-grid {
+  position:absolute;
+  z-index:7;
+  left:13%;
+  right:13%;
+  top:23%;
+  bottom:21%;
+  display:grid;
+  grid-template-columns:repeat(6,1fr);
+  grid-template-rows:repeat(4,1fr);
+}
+
+.day-hotspot {
+  border:0;
+  background:transparent;
+  padding:0;
+  cursor:pointer;
+  border-radius:12px;
+}
+
+.day-hotspot:active {
+  background:rgba(255,230,170,.15);
+  transform:scale(.96);
+}
+
+.day-check {
+  display:none;
+  position:absolute;
+  inset:35%;
+  align-items:center;
+  justify-content:center;
+  border-radius:50%;
+  color:#fff1cf;
+  background:#294b39dd;
+  font-size:clamp(12px,2vw,20px);
+}
+
+.day-hotspot.done .day-check {
+  display:flex;
+}
+
+/* NEVE: PUNTINI CIRCOLARI, NON EMOJI */
+
+.snow-layer {
+  position:absolute;
+  z-index:8;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+}
+
+.snow-dot {
+  position:absolute;
+  top:-8px;
+  left:var(--left);
+  width:var(--size);
+  height:var(--size);
+  border-radius:50%;
+  background:rgba(255,255,255,var(--opacity));
+  box-shadow:0 0 3px rgba(255,255,255,.25);
+  animation:snowFall var(--duration) linear var(--delay) infinite;
+}
+
+@keyframes snowFall {
+  0% {
+    transform:translate(0,-5vh);
+    opacity:0;
+  }
+  12% {opacity:var(--opacity)}
+  88% {opacity:var(--opacity)}
+  100% {
+    transform:translate(var(--drift),110vh);
+    opacity:0;
+  }
+}
+
+/* LANTERNE */
+
+.lantern-glow {
+  position:absolute;
+  z-index:4;
+  width:5%;
+  aspect-ratio:1;
+  border-radius:50%;
+  background:#ffd36b;
+  filter:blur(13px);
+  opacity:.3;
+  pointer-events:none;
+  animation:lanternPulse 3s ease-in-out infinite alternate;
+}
+
+.glow-left {
+  left:20%;
+  bottom:18%;
+}
+
+.glow-right {
+  right:20%;
+  bottom:18%;
+  animation-delay:1.2s;
+}
+
+@keyframes lanternPulse {
+  0% {opacity:.2;transform:scale(.8)}
+  50% {opacity:.55;transform:scale(1.1)}
+  100% {opacity:.3;transform:scale(.95)}
+}
+
+/* ENIGMI TEMPORANEI */
+
+#puzzle {
+  background:#e9d8b7;
+  padding:25px 20px 70px;
+}
+
+.puzzle-paper {
+  width:min(760px,92vw);
+  max-height:88vh;
+  overflow:auto;
+  padding:clamp(24px,5vw,55px);
+  background:rgba(244,231,202,.96);
+  border:1px solid #a87b4c;
+  box-shadow:0 12px 35px #21150e30;
+  text-align:center;
+  animation:paperIn .8s ease both;
+}
+
+@keyframes paperIn {
+  from {opacity:0;transform:translateY(15px)}
+  to {opacity:1;transform:translateY(0)}
+}
+
+.puzzle-paper h1 {
+  margin:0 0 8px;
+  font-family:'Great Vibes',cursive;
+  font-size:clamp(34px,5vw,52px);
+  font-weight:400;
+  color:#96372f;
+}
+
+.puzzle-category {
+  text-transform:uppercase;
+  letter-spacing:.14em;
+  color:#876449;
+  font-size:14px;
+}
+
+.puzzle-question {
+  font-size:clamp(18px,2.3vw,23px);
+  line-height:1.5;
+  margin:24px auto;
+}
+
+.answer {
+  width:min(400px,100%);
+  padding:12px;
+  border:1px solid #a87b4c;
+  background:#fff9ed;
+  color:var(--ink);
+  font:18px 'Cormorant Garamond',serif;
+}
+
+.action {
+  margin:12px 5px 0;
+  padding:10px 22px;
+  border:1px solid #87513c;
+  background:#8d302b;
+  color:#fff1d7;
+  font:18px 'Cormorant Garamond',serif;
+  cursor:pointer;
+}
+
+.feedback {
+  min-height:32px;
+  margin-top:12px;
+  font-size:19px;
+  color:#294b39;
+}
+
+/* LOTTERIA */
+
+#ticketGrid {
+  position:absolute;
+  z-index:10;
+  inset:0;
+  pointer-events:none;
+}
+
+/* Posizioni dei cinque biglietti nell'illustrazione.
+   Coordinate riferite alla scena intera. */
+
+.ticket-hit {
+  position:absolute;
+  border:0;
+  padding:0;
+  background:transparent;
+  pointer-events:auto;
+  cursor:pointer;
+  transform-origin:center;
+  -webkit-tap-highlight-color:transparent;
+}
+
+.ticket-hit:nth-child(1) {
+  left:10.5%; top:48%; width:17%; height:49%;
+  transform:rotate(-11deg);
+}
+.ticket-hit:nth-child(2) {
+  left:26%; top:44%; width:17%; height:48%;
+  transform:rotate(-6deg);
+}
+.ticket-hit:nth-child(3) {
+  left:42%; top:43%; width:17%; height:49%;
+}
+.ticket-hit:nth-child(4) {
+  left:58%; top:44%; width:18%; height:49%;
+  transform:rotate(6deg);
+}
+.ticket-hit:nth-child(5) {
+  left:74%; top:48%; width:17%; height:49%;
+  transform:rotate(11deg);
+}
+
+/* Biglietto estratto: ritaglio della stessa illustrazione.
+   La parte frontale viene ricavata dall'immagine originale. */
+
+.ticket-flying {
+  position:absolute;
+  z-index:30;
+  inset:0;
+  pointer-events:none;
+  perspective:1400px;
+}
+
+.ticket-front {
+  position:absolute;
+  width:100%;
+  height:100%;
+  inset:0;
+  background-image:url('assets/estrazione.PNG');
+  background-size:100% 100%;
+  background-repeat:no-repeat;
+  transform-style:preserve-3d;
+  backface-visibility:hidden;
+  clip-path:var(--ticket-shape);
+  transform-origin:var(--ticket-origin);
+  animation:ticketLift 1.15s cubic-bezier(.2,.8,.25,1) forwards;
+}
+
+@keyframes ticketLift {
+  0% {
+    transform:translateY(0) scale(1) rotate(0);
+    opacity:1;
+  }
+  35% {
+    transform:translateY(-28px) scale(1.05) rotate(-2deg);
+    opacity:1;
+  }
+  100% {
+    transform:translateY(-12vh) scale(1.3) rotateY(180deg);
+    opacity:0;
+  }
+}
+
+.ticket-back {
+  position:absolute;
+  z-index:31;
+  left:50%;
+  top:50%;
+  width:min(38vw,440px);
+  aspect-ratio:.63;
+  padding:clamp(18px,3vw,34px);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  color:#71372e;
+  background:
+    radial-gradient(ellipse at 20% 20%,#fff5d5 0,transparent 55%),
+    linear-gradient(135deg,#f6e5bd,#e8c994 55%,#f3dfb2);
+  border:7px double #92372f;
+  box-shadow:0 15px 50px #0005;
+  transform:translate(-50%,-50%) rotateY(-180deg);
+  opacity:0;
+  backface-visibility:hidden;
+  animation:backReveal .9s 1.05s ease forwards;
+}
+
+.ticket-back::before {
+  content:"";
+  position:absolute;
+  inset:8px;
+  border:1px solid #b67d50;
+  pointer-events:none;
+}
+
+.ticket-back h2 {
+  margin:0 0 18px;
+  font-family:'Great Vibes',cursive;
+  font-size:clamp(28px,4vw,43px);
+  font-weight:400;
+  color:#92372f;
+}
+
+.ticket-back p {
+  margin:0;
+  font-size:clamp(18px,2.4vw,25px);
+  line-height:1.4;
+}
+
+@keyframes backReveal {
+  from {
+    opacity:0;
+    transform:translate(-50%,-50%) rotateY(-180deg) scale(.8);
+  }
+  to {
+    opacity:1;
+    transform:translate(-50%,-50%) rotateY(0) scale(1);
+  }
+}
+
+.ticket-fade {
+  position:absolute;
+  inset:0;
+  z-index:20;
+  background:rgba(10,20,28,.25);
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .5s;
+}
+
+.ticket-fade.show {opacity:1}
+
+/* NAVIGAZIONE */
+
+.navigation {
+  position:fixed;
+  z-index:60;
+  left:0;
+  right:0;
+  bottom:0;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:10px max(16px,env(safe-area-inset-left));
+  pointer-events:none;
+}
+
+.nav-link {
+  pointer-events:auto;
+  border:0;
+  padding:7px 13px;
+  background:rgba(239,222,188,.88);
+  color:#713c30;
+  font-size:clamp(16px,2vw,20px);
+  cursor:pointer;
+}
+
+.nav-link.hidden {visibility:hidden}
+.nav-link:disabled {opacity:.3;cursor:default}
+
+/* IPAD ORIZZONTALE */
+
+@media (orientation:landscape) {
+  .art-image,
+  #letterImage {
+    width:100%;
+    height:100%;
+    object-fit:contain;
+  }
+
+  .art-stage {
+    min-height:0;
+  }
+
+  .puzzle-paper {
+    width:min(850px,85vw);
+    max-height:85vh;
+  }
+}
+
+@media (max-width:700px) {
+  .calendar-grid {
+    left:12%;
+    right:12%;
+    top:23%;
+    bottom:21%;
+  }
+
+  .ticket-back {
+    width:min(55vw,390px);
+  }
+
+  .puzzle-paper {
+    width:94vw;
+    padding:22px;
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- INGRESSO -->
+
+<section class="screen active" id="intro">
+  <div class="art-stage">
+    <img class="art-backdrop" src="assets/ingresso.png" alt="">
+    <img class="art-image" src="assets/ingresso.png" alt="Una sorpresa per te">
+
+    <button class="hotspot" id="discoverHotspot"
+      aria-label="Scoprila" onclick="go('cover')"></button>
+  </div>
+</section>
+
+<!-- COPERTINA -->
+
+<section class="screen" id="cover">
+  <div class="art-stage">
+    <img class="art-backdrop" src="assets/copertina.JPG" alt="">
+    <img class="art-image" src="assets/copertina.JPG" alt="Copertina del calendario">
+
+    <button class="hotspot" id="advanceHotspot"
+      aria-label="Avanza" onclick="go('letter')"></button>
+  </div>
+</section>
+
+<!-- LETTERA: NESSUN TESTO AGGIUNTO -->
+
+<section class="screen" id="letter">
+  <div class="art-stage" id="letterStage">
+    <img class="art-backdrop" src="assets/lettera-sfondo.PNG" alt="">
+    <img class="art-image" id="letterImage"
+      src="assets/lettera-sfondo.PNG" alt="Lettera">
+
+    <button class="hotspot" id="letterHotspot"
+      aria-label="Scopri il calendario" onclick="go('calendar')"></button>
+  </div>
+</section>
+
+<!-- CALENDARIO -->
+
+<section class="screen" id="calendar">
+  <div class="art-stage">
+    <img class="art-backdrop" src="assets/calendario.PNG" alt="">
+    <img class="art-image" src="assets/calendario.PNG" alt="Calendario dell'Avvento">
+
+    <div class="calendar-grid" id="calendarGrid"></div>
+
+    <div class="lantern-glow glow-left"></div>
+    <div class="lantern-glow glow-right"></div>
+    <div class="snow-layer" id="calendarSnow"></div>
+  </div>
+</section>
+
+<!-- ENIGMA TEMPORANEO -->
+
+<section class="screen" id="puzzle">
+  <div class="puzzle-paper">
+    <div class="puzzle-category" id="puzzleCategory"></div>
+    <h1 id="puzzleTitle">La sfida del giorno</h1>
+
+    <div class="puzzle-question" id="puzzleQuestion">
+      Qui inseriremo l'enigma definitivo.
+    </div>
+
+    <input class="answer" id="answer" placeholder="La tua risposta">
+
+    <div class="feedback" id="feedback"></div>
+
+    <button class="action" onclick="checkAnswer()">Conferma</button>
+    <button class="action" onclick="simulateSolve()">Simula soluzione</button>
+  </div>
+</section>
+
+<!-- LOTTERIA -->
+
+<section class="screen" id="raffle">
+  <div class="art-stage" id="raffleStage">
+    <img class="art-backdrop" src="assets/estrazione.PNG" alt="">
+    <img class="art-image" id="raffleImage"
+      src="assets/estrazione.PNG" alt="Estrazione speciale del giorno">
+
+    <div id="ticketGrid"></div>
+    <div class="snow-layer" id="raffleSnow"></div>
+    <div class="ticket-fade" id="ticketFade"></div>
+  </div>
+</section>
+
+<!-- NAVIGAZIONE -->
+
+<nav class="navigation">
+  <button class="nav-link" id="backButton" onclick="goBack()">← Indietro</button>
+  <button class="nav-link" id="nextButton" onclick="goForward()">Avanti →</button>
+</nav>
+
+<script>
+const SPECIAL_DAYS = [6,12,13,19,20];
+
+const CATEGORIES = [
+  'Murdoku',
+  'Professor Layton',
+  'Cariotipo'
+];
+
+const PRIZES = [
+  'Creare insieme con il DAS: portachiavi, calamite o piccole sculture.',
+  'Dipingere insieme un quadro con i numeri, un paint by numbers da completare in due.',
+  'Costruire un fortino di coperte, scegliere il vostro film preferito, accendere il proiettore e preparare i popcorn.',
+  'Una serata spa a casa: oli, creme, musica e massaggi reciproci.',
+  'Una lettera alla noi tra un anno: tu scriverai a Rosa un augurio per voi due e Rosa ne scriverà uno a te. Da custodire e rileggere tra un anno.'
+];
+
+const TICKET_SHAPES = [
+  'polygon(10.5% 48%, 25% 44%, 28% 94%, 21% 98%, 12% 94%)',
+  'polygon(27% 44%, 41% 43%, 44% 91%, 29% 94%)',
+  'polygon(43% 43%, 58% 43%, 59% 92%, 43% 92%)',
+  'polygon(59% 44%, 76% 45%, 74% 94%, 60% 92%)',
+  'polygon(76% 48%, 92% 49%, 90% 97%, 75% 94%)'
+];
+
+const TICKET_ORIGINS = [
+  '19% 73%',
+  '35% 69%',
+  '50% 68%',
+  '67% 70%',
+  '84% 74%'
+];
+
+let current = 'intro';
+let selectedDay = 1;
+let chosenTicket = null;
+let prizeIndex = null;
+let timers = [];
+let progress = {};
+
+try {
+  progress = JSON.parse(localStorage.getItem('calia-progress-v3') || '{}');
+} catch(e) {
+  progress = {};
+}
+
+function save() {
+  localStorage.setItem('calia-progress-v3',JSON.stringify(progress));
+}
+
+function later(fn,ms) {
+  const timer = setTimeout(fn,ms);
+  timers.push(timer);
+}
+
+function clearTimers() {
+  timers.forEach(clearTimeout);
+  timers = [];
+}
+
+function go(id) {
+  clearTimers();
+
+  document.getElementById(current)?.classList.remove('active');
+  current = id;
+
+  document.getElementById(id).classList.add('active');
+
+  updateNavigation();
+
+  if (id === 'intro') {
+    later(() => {
+      document.getElementById('discoverHotspot').classList.add('ready');
+    },1500);
+  }
+
+  if (id === 'cover') {
+    later(() => {
+      document.getElementById('advanceHotspot').classList.add('ready');
+    },1000);
+  }
+
+  if (id === 'letter') {
+    later(() => {
+      document.getElementById('letterHotspot').classList.add('ready');
+    },2500);
+  }
+
+  window.scrollTo(0,0);
+}
+
+function updateNavigation() {
+  const back = document.getElementById('backButton');
+  const next = document.getElementById('nextButton');
+
+  back.classList.toggle('hidden',current === 'intro');
+  next.classList.toggle('hidden',current !== 'puzzle');
+
+  next.disabled = current === 'puzzle' && !progress[selectedDay]?.solved;
+}
+
+function goBack() {
+  if (current === 'cover') return go('intro');
+  if (current === 'letter') return go('cover');
+  if (current === 'calendar') return go('letter');
+  if (current === 'puzzle') return go('calendar');
+  if (current === 'raffle') return go('puzzle');
+}
+
+function goForward() {
+  if (current !== 'puzzle') return;
+  if (!progress[selectedDay]?.solved) return;
+
+  if (SPECIAL_DAYS.includes(selectedDay)) {
+    openRaffle();
+  } else {
+    go('calendar');
+  }
+}
+
+/* CALENDARIO */
+
+function buildCalendar() {
+  const grid = document.getElementById('calendarGrid');
+  grid.innerHTML = '';
+
+  for (let day=1;day<=24;day++) {
+    const button = document.createElement('button');
+    button.className = 'day-hotspot';
+    button.setAttribute('aria-label','Apri il giorno '+day);
+
+    if (progress[day]?.solved) button.classList.add('done');
+
+    const check = document.createElement('span');
+    check.className = 'day-check';
+    check.textContent = '✓';
+    button.appendChild(check);
+
+    button.addEventListener('click',() => openDay(day));
+    grid.appendChild(button);
+  }
+}
+
+function openDay(day) {
+  selectedDay = day;
+
+  document.getElementById('puzzleCategory').textContent =
+    CATEGORIES[(day-1)%3];
+
+  document.getElementById('puzzleTitle').textContent =
+    'La sfida del '+day+' dicembre';
+
+  document.getElementById('puzzleQuestion').textContent =
+    'Qui inseriremo il vero enigma del giorno. Per ora puoi usare “Simula soluzione” per provare il percorso.';
+
+  document.getElementById('answer').value = '';
+
+  document.getElementById('feedback').textContent =
+    progress[day]?.solved ? 'Sfida già completata.' : '';
+
+  updateNavigation();
+  go('puzzle');
+}
+
+function checkAnswer() {
+  const value = document.getElementById('answer').value.trim();
+
+  document.getElementById('feedback').textContent = value
+    ? 'non ti affaffolare, ritenta.'
+    : 'Scrivi la tua risposta e riprova.';
+}
+
+function simulateSolve() {
+  progress[selectedDay] ??= {};
+  progress[selectedDay].solved = true;
+  save();
+
+  buildCalendar();
+
+  document.getElementById('feedback').textContent =
+    'La tua intelligenza è sexy ✦';
+
+  updateNavigation();
+
+  later(() => goForward(),1100);
+}
+
+/* NEVE */
+
+function createSnow(id,count) {
+  const container = document.getElementById(id);
+  container.innerHTML = '';
+
+  for (let i=0;i<count;i++) {
+    const dot = document.createElement('span');
+    dot.className = 'snow-dot';
+
+    const size = 2+Math.random()*3.5;
+
+    dot.style.setProperty('--left',Math.random()*100+'%');
+    dot.style.setProperty('--size',size+'px');
+    dot.style.setProperty('--opacity',.25+Math.random()*.5);
+    dot.style.setProperty('--duration',(10+Math.random()*12)+'s');
+    dot.style.setProperty('--delay',(-Math.random()*20)+'s');
+    dot.style.setProperty('--drift',(Math.random()*40-20)+'px');
+
+    container.appendChild(dot);
+  }
+}
+
+/* LOTTERIA */
+
+function openRaffle() {
+  chosenTicket = null;
+  prizeIndex = null;
+  buildTickets();
+  go('raffle');
+}
+
+function buildTickets() {
+  const grid = document.getElementById('ticketGrid');
+  grid.innerHTML = '';
+
+  const savedPrize = progress[selectedDay]?.prizeIndex;
+
+  for (let i=0;i<5;i++) {
+    const button = document.createElement('button');
+    button.className = 'ticket-hit';
+    button.setAttribute('aria-label','Scegli il biglietto '+(i+1));
+
+    button.style.left = ['10.5%','26%','42%','58%','74%'][i];
+    button.style.top = ['48%','44%','43%','44%','48%'][i];
+    button.style.width = ['17%','17%','17%','18%','17%'][i];
+    button.style.height = ['49%','48%','49%','49%','49%'][i];
+
+    if (savedPrize === undefined) {
+      button.addEventListener('click',() => chooseTicket(i));
+    } else {
+      button.disabled = true;
+    }
+
+    grid.appendChild(button);
+  }
+
+  if (savedPrize !== undefined) {
+    prizeIndex = savedPrize;
+    chosenTicket = progress[selectedDay].ticket;
+  }
+}
+
+function chooseTicket(ticket) {
+  if (chosenTicket !== null) return;
+
+  const used = Object.values(progress)
+    .map(item => item?.prizeIndex)
+    .filter(Number.isInteger);
+
+  const available = PRIZES
+    .map((_,i) => i)
+    .filter(i => !used.includes(i));
+
+  if (!available.length) {
+    alert('Tutte e cinque le sorprese sono già state estratte!');
+    return;
+  }
+
+  chosenTicket = ticket;
+  prizeIndex = available[Math.floor(Math.random()*available.length)];
+
+  progress[selectedDay] ??= {};
+  progress[selectedDay].ticket = ticket;
+  progress[selectedDay].prizeIndex = prizeIndex;
+  save();
+
+  animateTicket(ticket);
+}
+
+function animateTicket(ticket) {
+  const stage = document.getElementById('raffleStage');
+  const fade = document.getElementById('ticketFade');
+
+  fade.classList.add('show');
+
+  const flying = document.createElement('div');
+  flying.className = 'ticket-flying';
+
+  const front = document.createElement('div');
+  front.className = 'ticket-front';
+  front.style.setProperty('--ticket-shape',TICKET_SHAPES[ticket]);
+  front.style.setProperty('--ticket-origin',TICKET_ORIGINS[ticket]);
+
+  const back = document.createElement('div');
+  back.className = 'ticket-back';
+
+  const title = document.createElement('h2');
+  title.textContent = 'La vostra sorpresa';
+
+  const prize = document.createElement('p');
+  prize.textContent = PRIZES[prizeIndex];
+
+  back.append(title,prize);
+  flying.append(front,back);
+  stage.appendChild(flying);
+}
+
+function closeTicketAnimation() {
+  const flying = document.querySelector('.ticket-flying');
+  if (flying) flying.remove();
+
+  document.getElementById('ticketFade').classList.remove('show');
+}
+
+function goBackFromPrize() {
+  closeTicketAnimation();
+  go('raffle');
+}
+
+/* INIZIALIZZAZIONE */
+
+buildCalendar();
+createSnow('calendarSnow',42);
+createSnow('raffleSnow',38);
+
+updateNavigation();
+
+later(() => {
+  document.getElementById('discoverHotspot').classList.add('ready');
+},1500);
+
+</script>
+
+</body>
+</html>
+
