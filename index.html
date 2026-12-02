@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="it">
 <head>
@@ -20,44 +21,48 @@
 
 * { box-sizing:border-box; }
 
-html,body {
+html, body {
   margin:0;
-  min-height:100%;
   width:100%;
+  min-height:100%;
 }
 
 body {
-  background:#182b30;
+  background:#d8c49c;
   color:var(--ink);
   font-family:'Cormorant Garamond',serif;
   overflow-x:hidden;
 }
 
 button { font:inherit; }
+
 .screen {
   display:none;
   position:relative;
-  min-height:100svh;
   width:100%;
+  min-height:100svh;
   align-items:center;
   justify-content:center;
   overflow:hidden;
-  isolation:isolate;
 }
+
 .screen.active {
   display:flex;
-  animation:screenIn .75s ease both;
+  animation:screenIn .8s ease both;
 }
+
 @keyframes screenIn {
   from {opacity:0}
   to {opacity:1}
 }
 
-/* IMMAGINI ORIGINALI: MAI DEFORMATE */
+/* IMMAGINI ORIGINALI */
+
 .art-stage {
   position:relative;
   width:100%;
-  min-height:100svh;
+  height:100svh;
+  min-height:500px;
   display:flex;
   align-items:center;
   justify-content:center;
@@ -73,13 +78,12 @@ button { font:inherit; }
   object-fit:cover;
   filter:blur(24px) brightness(.72);
   opacity:.55;
-  z-index:-1;
 }
 
 .art-image {
   display:block;
   width:100%;
-  height:100svh;
+  height:100%;
   object-fit:contain;
   object-position:center;
   position:relative;
@@ -90,139 +94,192 @@ button { font:inherit; }
 
 .art-hotspot {
   position:absolute;
-  z-index:5;
+  z-index:8;
   border:0;
   background:transparent;
   padding:0;
   cursor:pointer;
   -webkit-tap-highlight-color:transparent;
 }
-.art-hotspot:focus-visible {
-  outline:2px dashed #d5ad63;
-  outline-offset:3px;
+
+/* PULSANTI ILLUSTRATI */
+
+.illustrated-button {
+  position:absolute;
+  z-index:9;
+  border:1px solid #a77c4d;
+  background:rgba(239,220,181,.94);
+  color:#713c30;
+  padding:8px 22px;
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(19px,2.4vw,25px);
+  box-shadow:0 2px 6px #49301c25;
+  cursor:pointer;
+  opacity:0;
+  pointer-events:none;
+  transform:translateY(9px);
+  transition:filter .2s, transform .2s;
+}
+
+.illustrated-button.visible {
+  animation:buttonAppear .8s ease forwards;
+  pointer-events:auto;
+}
+
+.illustrated-button:hover {
+  filter:brightness(1.08);
+  transform:translateY(-2px);
+}
+
+@keyframes buttonAppear {
+  to {opacity:1;transform:translateY(0)}
 }
 
 /* INGRESSO */
-#intro .art-image { animation:softAppear 1.2s ease both; }
+
+#intro .art-image {
+  animation:softAppear 1.2s ease both;
+}
 
 @keyframes softAppear {
   from {opacity:0}
   to {opacity:1}
 }
 
-/* Hotspot Scoprila: area da allineare alla scritta nell'immagine */
-#intro .hot-discover {
-  left:32%;
-  top:65%;
-  width:36%;
-  height:13%;
-  animation:buttonAppear .8s ease 1.5s both;
+#discoverButton {
+  left:50%;
+  top:70%;
+  transform:translate(-50%,9px);
 }
-@keyframes buttonAppear {
-  from {opacity:0; transform:translateY(9px)}
-  to {opacity:1; transform:translateY(0)}
+
+#discoverButton.visible {
+  animation:discoverAppear .8s ease forwards;
+}
+
+@keyframes discoverAppear {
+  to {
+    opacity:1;
+    transform:translate(-50%,0);
+  }
 }
 
 /* COPERTINA */
-#cover .art-image { animation:softAppear 1s ease both; }
 
-#cover .hot-advance {
-  left:35%;
-  top:79%;
-  width:30%;
-  height:13%;
+#advanceButton {
+  left:50%;
+  top:84%;
+  transform:translate(-50%,9px);
+}
+
+#advanceButton.visible {
+  animation:advanceAppear .8s ease forwards;
+}
+
+@keyframes advanceAppear {
+  to {
+    opacity:1;
+    transform:translate(-50%,0);
+  }
 }
 
 /* LETTERA */
+
 #letter {
   background:#e9d8b7;
 }
+
 .letter-stage {
   position:relative;
   width:100%;
   min-height:100svh;
   display:flex;
-  justify-content:center;
   align-items:center;
+  justify-content:center;
   overflow:hidden;
 }
+
 .letter-bg {
   position:absolute;
   inset:0;
   width:100%;
   height:100%;
-  object-fit:cover;
+  object-fit:contain;
 }
+
 .letter-copy {
   position:relative;
   z-index:2;
   width:min(900px,88%);
-  max-height:82svh;
+  max-height:84svh;
   overflow:auto;
   padding:clamp(15px,4vw,48px);
   text-align:center;
   color:#63372d;
 }
+
 .letter-copy h1 {
   margin:0 0 15px;
   font-family:'Great Vibes',cursive;
   font-weight:400;
-  font-size:clamp(32px,5vw,55px);
+  font-size:clamp(34px,5vw,55px);
   color:#96372f;
   opacity:0;
-  animation:writeIn .9s ease .5s forwards;
 }
+
+.letter-copy h1.reveal {
+  animation:writeIn .9s ease forwards;
+}
+
 .letter-text {
   font-size:clamp(16px,2.1vw,22px);
   line-height:1.45;
   opacity:0;
-  animation:writeIn 1.2s ease 1s forwards;
 }
+
+.letter-text.reveal {
+  animation:writeIn 1.2s ease forwards;
+}
+
 .letter-text p { margin:9px 0; }
+
 .letter-sign {
   font-family:'Great Vibes',cursive;
   font-size:clamp(25px,3vw,34px);
   color:#92372f;
 }
+
 .letter-next {
-  position:relative;
-  z-index:3;
   display:block;
-  margin:15px auto 0;
-  border:0;
-  padding:10px 24px;
-  background:transparent;
+  margin:18px auto 0;
+  border:1px solid #a77c4d;
+  padding:9px 24px;
+  background:rgba(239,220,181,.94);
   color:#84372e;
-  font-size:clamp(17px,2vw,22px);
+  font-size:clamp(18px,2vw,23px);
   opacity:0;
-  animation:writeIn .8s ease 2.5s forwards;
+  pointer-events:none;
   cursor:pointer;
 }
-.letter-next:hover { text-decoration:underline; }
+
+.letter-next.visible {
+  animation:writeIn .8s ease forwards;
+  pointer-events:auto;
+}
 
 @keyframes writeIn {
-  from {opacity:0; transform:translateY(8px)}
-  to {opacity:1; transform:translateY(0)}
+  from {opacity:0;transform:translateY(9px)}
+  to {opacity:1;transform:translateY(0)}
 }
 
 /* CALENDARIO */
-#calendar .art-image { object-fit:contain; }
 
 .calendar-hotspots {
   position:absolute;
-  z-index:5;
-  left:0;
-  top:0;
-  width:100%;
-  height:100%;
+  z-index:6;
+  inset:0;
   pointer-events:none;
 }
 
-/*
-  Griglia provvisoria: 6 colonne × 4 righe.
-  Le percentuali verranno allineate sulle finestre reali
-  dell'immagine calendario.png dopo il primo test.
-*/
 .calendar-grid {
   position:absolute;
   left:13%;
@@ -234,6 +291,7 @@ button { font:inherit; }
   grid-template-rows:repeat(4,1fr);
   pointer-events:auto;
 }
+
 .day-hotspot {
   position:relative;
   border:0;
@@ -241,19 +299,17 @@ button { font:inherit; }
   background:transparent;
   cursor:pointer;
   border-radius:12px;
-  transition:filter .25s, transform .25s;
+  transition:filter .25s,transform .25s;
 }
+
+.day-hotspot:active {
+  transform:scale(.94);
+}
+
 .day-hotspot:hover {
   filter:brightness(1.12);
-  transform:scale(1.045);
 }
-.day-hotspot:focus-visible {
-  outline:2px solid #e8c477;
-  outline-offset:-4px;
-}
-.day-hotspot.special:active {
-  filter:brightness(1.3);
-}
+
 .day-check {
   position:absolute;
   inset:35%;
@@ -265,34 +321,48 @@ button { font:inherit; }
   align-items:center;
   justify-content:center;
 }
-.day-hotspot.done .day-check { display:flex; }
 
-/* NEVE: LIVELLO SEPARATO DALL'ILLUSTRAZIONE */
+.day-hotspot.done .day-check {
+  display:flex;
+}
+
+/* NEVE: SOLO PARTICELLE CIRCOLARI */
+
 .snow-layer {
   position:absolute;
   inset:0;
-  z-index:4;
+  z-index:5;
   overflow:hidden;
   pointer-events:none;
 }
-.snowflake {
+
+.snow-dot {
   position:absolute;
   top:-12px;
   left:var(--left);
-  color:#fff;
-  opacity:var(--opacity);
-  font-size:var(--size);
+  width:var(--size);
+  height:var(--size);
+  border-radius:50%;
+  background:rgba(255,255,255,var(--opacity));
+  box-shadow:0 0 3px rgba(255,255,255,.25);
   animation:snowFall var(--duration) linear var(--delay) infinite;
-  text-shadow:0 0 5px #fff9;
-}
-@keyframes snowFall {
-  0% {transform:translate3d(0,-5vh,0) rotate(0); opacity:0}
-  10% {opacity:var(--opacity)}
-  90% {opacity:var(--opacity)}
-  100% {transform:translate3d(var(--drift),110vh,0) rotate(180deg);opacity:0}
 }
 
-/* LUCI ANIMATE SOPRA LE LANTERNE */
+@keyframes snowFall {
+  0% {
+    transform:translate3d(0,-5vh,0);
+    opacity:0;
+  }
+  12% {opacity:var(--opacity)}
+  88% {opacity:var(--opacity)}
+  100% {
+    transform:translate3d(var(--drift),110vh,0);
+    opacity:0;
+  }
+}
+
+/* LUCI LANTERNE */
+
 .lantern-glow {
   position:absolute;
   z-index:3;
@@ -305,33 +375,46 @@ button { font:inherit; }
   pointer-events:none;
   animation:lanternPulse 2.8s ease-in-out infinite alternate;
 }
-.glow-left {left:20%;bottom:18%}
-.glow-right {right:20%;bottom:18%;animation-delay:1.1s}
+
+.glow-left {
+  left:20%;
+  bottom:18%;
+}
+
+.glow-right {
+  right:20%;
+  bottom:18%;
+  animation-delay:1.1s;
+}
+
 @keyframes lanternPulse {
-  0% {opacity:.22; transform:scale(.8)}
-  45% {opacity:.55; transform:scale(1.12)}
-  70% {opacity:.38; transform:scale(.94)}
-  100% {opacity:.62; transform:scale(1.08)}
+  0% {opacity:.22;transform:scale(.8)}
+  50% {opacity:.55;transform:scale(1.12)}
+  100% {opacity:.35;transform:scale(.94)}
 }
 
 /* ENIGMA */
+
 #puzzle {
   background:#e9d8b7;
   padding:25px 20px 85px;
 }
+
 .puzzle-paper {
   width:min(760px,94%);
   padding:clamp(24px,5vw,55px);
-  background:rgba(244,231,202,.94);
+  background:rgba(244,231,202,.96);
   border:1px solid #a87b4c;
   box-shadow:0 12px 35px #21150e30;
   text-align:center;
   animation:paperAppear .8s ease both;
 }
+
 @keyframes paperAppear {
-  from {opacity:0; transform:translateY(15px) scale(.98)}
-  to {opacity:1; transform:translateY(0) scale(1)}
+  from {opacity:0;transform:translateY(15px) scale(.98)}
+  to {opacity:1;transform:translateY(0) scale(1)}
 }
+
 .puzzle-paper h1 {
   margin:0 0 8px;
   font-family:'Great Vibes',cursive;
@@ -339,17 +422,20 @@ button { font:inherit; }
   font-size:clamp(34px,5vw,52px);
   color:#96372f;
 }
+
 .puzzle-category {
   text-transform:uppercase;
   letter-spacing:.14em;
   color:#876449;
   font-size:14px;
 }
+
 .puzzle-question {
   font-size:clamp(18px,2.3vw,23px);
   line-height:1.5;
   margin:24px auto;
 }
+
 .answer {
   width:min(400px,100%);
   padding:12px;
@@ -358,6 +444,7 @@ button { font:inherit; }
   color:var(--ink);
   font:18px 'Cormorant Garamond',serif;
 }
+
 .action {
   margin:12px 5px 0;
   padding:10px 22px;
@@ -366,20 +453,24 @@ button { font:inherit; }
   color:#fff1d7;
   font:18px 'Cormorant Garamond',serif;
   cursor:pointer;
-  transition:filter .2s, transform .2s;
 }
-.action:hover {filter:brightness(1.12);transform:translateY(-2px)}
-.feedback {min-height:32px;font-size:19px;color:#294b39;margin-top:12px}
+
+.feedback {
+  min-height:32px;
+  font-size:19px;
+  color:#294b39;
+  margin-top:12px;
+}
 
 /* ESTRAZIONE */
-#raffle .art-image { object-fit:contain; }
 
 .ticket-hotspots {
   position:absolute;
-  z-index:5;
-  left:0;top:0;width:100%;height:100%;
+  z-index:7;
+  inset:0;
   pointer-events:none;
 }
+
 .ticket-grid {
   position:absolute;
   left:8%;
@@ -391,27 +482,33 @@ button { font:inherit; }
   gap:1%;
   pointer-events:auto;
 }
+
 .ticket-hotspot {
   border:0;
   background:transparent;
   cursor:pointer;
   opacity:0;
-  animation:ticketIn .75s ease forwards;
-  transition:transform .35s, filter .3s;
 }
-.ticket-hotspot:nth-child(1){animation-delay:.25s}
-.ticket-hotspot:nth-child(2){animation-delay:.65s}
-.ticket-hotspot:nth-child(3){animation-delay:1.05s}
-.ticket-hotspot:nth-child(4){animation-delay:1.45s}
-.ticket-hotspot:nth-child(5){animation-delay:1.85s}
+
+.ticket-hotspot.visible {
+  animation:ticketIn .75s ease forwards;
+}
+
+.ticket-hotspot:nth-child(1) {animation-delay:.2s}
+.ticket-hotspot:nth-child(2) {animation-delay:.6s}
+.ticket-hotspot:nth-child(3) {animation-delay:1s}
+.ticket-hotspot:nth-child(4) {animation-delay:1.4s}
+.ticket-hotspot:nth-child(5) {animation-delay:1.8s}
+
 @keyframes ticketIn {
-  from {opacity:0;transform:translateY(22px) scale(.94)}
+  from {opacity:0;transform:translateY(18px) scale(.94)}
   to {opacity:1;transform:translateY(0) scale(1)}
 }
+
 .ticket-hotspot:hover {
-  transform:translateY(-7px) scale(1.035);
   filter:brightness(1.1);
 }
+
 .ticket-hotspot.chosen {
   position:fixed;
   z-index:40;
@@ -419,16 +516,25 @@ button { font:inherit; }
   top:50%;
   width:min(70vw,460px);
   height:min(62vh,560px);
-  transform:translate(-50%,-50%) scale(1);
-  background:rgba(238,220,184,.97);
+  transform:translate(-50%,-50%);
+  background:rgba(238,220,184,.98);
   border:7px double #92372f;
   box-shadow:0 0 0 100vmax #07171dcc;
+  opacity:1;
   animation:ticketCenter .8s ease both;
 }
+
 @keyframes ticketCenter {
-  from {opacity:.4;transform:translate(-50%,-40%) scale(.55) rotate(-5deg)}
-  to {opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0)}
+  from {
+    opacity:.4;
+    transform:translate(-50%,-40%) scale(.55) rotate(-5deg);
+  }
+  to {
+    opacity:1;
+    transform:translate(-50%,-50%) scale(1) rotate(0);
+  }
 }
+
 .ticket-reveal {
   display:none;
   position:fixed;
@@ -439,7 +545,9 @@ button { font:inherit; }
   justify-content:center;
   padding:20px;
 }
+
 .ticket-reveal.show {display:flex}
+
 .prize-paper {
   width:min(650px,100%);
   padding:clamp(25px,5vw,50px);
@@ -449,56 +557,77 @@ button { font:inherit; }
   box-shadow:0 15px 50px #0007;
   animation:paperAppear .7s ease both;
 }
+
 .prize-paper h2 {
   font:400 clamp(32px,5vw,48px) 'Great Vibes',cursive;
   color:#92372f;
   margin:0 0 15px;
 }
+
 .prize-paper p {
   font-size:clamp(20px,3vw,25px);
   line-height:1.45;
 }
 
 /* NAVIGAZIONE */
+
 .navigation {
   position:fixed;
   z-index:60;
   bottom:0;
-  left:0;right:0;
+  left:0;
+  right:0;
   padding:10px clamp(12px,3vw,35px);
   display:flex;
   justify-content:space-between;
   align-items:center;
   pointer-events:none;
 }
+
 .nav-link {
   pointer-events:auto;
   border:0;
-  background:rgba(239,222,188,.84);
+  background:rgba(239,222,188,.9);
   color:#713c30;
-  padding:7px 13px;
-  font-size:clamp(15px,2vw,20px);
+  padding:8px 14px;
+  font-size:clamp(16px,2vw,20px);
   cursor:pointer;
-  text-shadow:0 1px #fff5;
-  transition:opacity .2s;
 }
-.nav-link:hover {text-decoration:underline}
-.nav-link:disabled {opacity:.25;cursor:default}
-.nav-link.hidden {visibility:hidden}
 
-/* ACCESSIBILITÀ / SCHERMI PICCOLI */
+.nav-link.hidden {visibility:hidden}
+.nav-link:disabled {opacity:.35;cursor:default}
+
+/* SCHERMI PICCOLI */
+
 @media(max-width:650px) {
-  .calendar-grid {left:12%;right:12%;top:23%;bottom:21%}
-  .ticket-grid {left:7%;right:7%;top:35%;bottom:12%;gap:0}
-  .letter-copy {width:94%;padding:12px}
+  .calendar-grid {
+    left:12%;
+    right:12%;
+    top:23%;
+    bottom:21%;
+  }
+
+  .ticket-grid {
+    left:7%;
+    right:7%;
+    top:35%;
+    bottom:12%;
+    gap:0;
+  }
+
+  .letter-copy {
+    width:94%;
+    padding:12px;
+  }
+
   .letter-text {line-height:1.32}
   .nav-link {padding:7px 10px}
 }
+
 @media(prefers-reduced-motion:reduce) {
   *,*::before,*::after {
     animation-duration:.01ms!important;
     animation-iteration-count:1!important;
-    scroll-behavior:auto!important;
   }
 }
 </style>
@@ -506,55 +635,76 @@ button { font:inherit; }
 
 <body>
 
-<!-- SCHERMATA INIZIALE: IMMAGINE COMPLETA -->
+<!-- INGRESSO -->
+
 <section class="screen active" id="intro">
   <div class="art-stage">
     <img class="art-blur" src="assets/ingresso.png" alt="">
     <img class="art-image" src="assets/ingresso.png" alt="Una sorpresa per te">
-    <button class="art-hotspot hot-discover"
-      aria-label="Scoprila" onclick="go('cover')"></button>
+
+    <button class="illustrated-button" id="discoverButton"
+      onclick="go('cover')">
+      Scoprila
+    </button>
   </div>
 </section>
 
-<!-- COPERTINA: IMMAGINE COMPLETA -->
+<!-- COPERTINA -->
+
 <section class="screen" id="cover">
   <div class="art-stage">
-    <img class="art-blur" src="assets/copertina.png" alt="">
-    <img class="art-image" src="assets/copertina.png" alt="Copertina del calendario">
-    <button class="art-hotspot hot-advance"
-      aria-label="Avanza" onclick="go('letter')"></button>
+    <img class="art-blur" src="assets/copertina.JPG" alt="">
+    <img class="art-image" src="assets/copertina.JPG" alt="Copertina del calendario">
+
+    <button class="illustrated-button" id="advanceButton"
+      onclick="go('letter')">
+      AVANZA
+    </button>
   </div>
 </section>
 
 <!-- LETTERA -->
+
 <section class="screen" id="letter">
   <div class="letter-stage">
-    <img class="letter-bg" src="assets/lettera-sfondo.png" alt="">
+    <img class="letter-bg" src="assets/lettera-sfondo.PNG" alt="">
+
     <div class="letter-copy">
-      <h1>Una lettera per te</h1>
-      <div class="letter-text">
+      <h1 id="letterTitle">Una lettera per te</h1>
+
+      <div class="letter-text" id="letterText">
         <p><strong>Alla mia investigatrice preferita,</strong></p>
+
         <p>Quest'anno il conto alla rovescia verso Natale sarà un po' diverso.</p>
+
         <p>Dietro ogni casella si nasconde una piccola sfida: enigmi, deduzioni, giochi e misteri da risolvere. E in alcuni giorni speciali ti aspetta anche una lotteria.</p>
+
         <p>Apri una casella alla volta, segui gli indizi e goditi la scalata verso il Natale.</p>
+
         <p>Ventiquattro giorni, cinque sorprese e un'unica regola: distrarsi anche quando la vita non ce lo permette.</p>
+
         <p class="letter-sign">Con amore, la tua Bubs</p>
       </div>
-      <button class="letter-next" onclick="go('calendar')">
+
+      <button class="letter-next" id="letterNext"
+        onclick="go('calendar')">
         Scopri il calendario
       </button>
     </div>
   </div>
 </section>
 
-<!-- CALENDARIO: L'ILLUSTRAZIONE RESTA INTEGRA -->
+<!-- CALENDARIO -->
+
 <section class="screen" id="calendar">
   <div class="art-stage">
-    <img class="art-blur" src="assets/calendario.png" alt="">
-    <img class="art-image" src="assets/calendario.png" alt="Calendario dell'Avvento">
+    <img class="art-blur" src="assets/calendario.PNG" alt="">
+    <img class="art-image" src="assets/calendario.PNG" alt="Calendario dell'Avvento">
+
     <div class="calendar-hotspots">
       <div class="calendar-grid" id="calendarGrid"></div>
     </div>
+
     <div class="lantern-glow glow-left"></div>
     <div class="lantern-glow glow-right"></div>
     <div class="snow-layer" id="calendarSnow"></div>
@@ -562,42 +712,53 @@ button { font:inherit; }
 </section>
 
 <!-- ENIGMA TEMPORANEO -->
+
 <section class="screen" id="puzzle">
   <div class="puzzle-paper">
     <div class="puzzle-category" id="puzzleCategory"></div>
+
     <h1 id="puzzleTitle">La sfida del giorno</h1>
+
     <div class="puzzle-question" id="puzzleQuestion">
       Qui inseriremo l'enigma definitivo.
     </div>
+
     <input class="answer" id="answer" placeholder="La tua risposta">
+
     <div class="feedback" id="feedback"></div>
+
     <button class="action" onclick="checkAnswer()">Conferma</button>
     <button class="action" onclick="simulateSolve()">Simula soluzione</button>
   </div>
 </section>
 
-<!-- ESTRAZIONE: I CINQUE TICKET SONO NELL'IMMAGINE -->
+<!-- ESTRAZIONE -->
+
 <section class="screen" id="raffle">
   <div class="art-stage">
-    <img class="art-blur" src="assets/estrazione.png" alt="">
-    <img class="art-image" src="assets/estrazione.png" alt="Estrazione speciale del giorno">
+    <img class="art-blur" src="assets/estrazione.PNG" alt="">
+    <img class="art-image" src="assets/estrazione.PNG" alt="Estrazione speciale del giorno">
+
     <div class="ticket-hotspots">
       <div class="ticket-grid" id="ticketGrid"></div>
     </div>
+
     <div class="snow-layer" id="raffleSnow"></div>
   </div>
 </section>
 
 <!-- PREMIO -->
+
 <div class="ticket-reveal" id="prizeReveal">
   <div class="prize-paper">
     <h2>La vostra sorpresa</h2>
     <p id="prizeText"></p>
-    <button class="action" onclick="closePrize()">Torna al calendario</button>
+    <button class="action" onclick="closePrize()">Torna alla lotteria</button>
   </div>
 </div>
 
-<!-- NAVIGAZIONE COMUNE -->
+<!-- NAVIGAZIONE -->
+
 <nav class="navigation" id="navigation">
   <button class="nav-link" id="backButton" onclick="goBack()">← Indietro</button>
   <button class="nav-link" id="nextButton" onclick="goForward()">Avanti →</button>
@@ -620,29 +781,69 @@ const PRIZES = [
   'Una lettera alla noi tra un anno: tu scriverai a Rosa un augurio per voi due e Rosa ne scriverà uno a te. Da custodire e rileggere tra un anno.'
 ];
 
-const ORDER = ['intro','cover','letter','calendar','puzzle','raffle'];
-
 let current = 'intro';
-let previous = 'calendar';
 let selectedDay = 1;
 let chosenTicket = null;
 let prizeIndex = null;
+let timers = [];
 
 let progress = {};
+
 try {
-  progress = JSON.parse(localStorage.getItem('calia-progress-v1') || '{}');
-} catch(e) { progress = {}; }
+  progress = JSON.parse(localStorage.getItem('calia-progress-v2') || '{}');
+} catch(e) {
+  progress = {};
+}
 
 function save() {
-  localStorage.setItem('calia-progress-v1', JSON.stringify(progress));
+  localStorage.setItem('calia-progress-v2', JSON.stringify(progress));
+}
+
+function clearTimers() {
+  timers.forEach(clearTimeout);
+  timers = [];
+}
+
+function later(callback, milliseconds) {
+  const timer = setTimeout(callback, milliseconds);
+  timers.push(timer);
 }
 
 function go(id) {
+  clearTimers();
+
   document.getElementById(current)?.classList.remove('active');
+
   current = id;
+
   document.getElementById(id).classList.add('active');
+
   document.getElementById('prizeReveal').classList.remove('show');
+
   updateNav();
+
+  if (id === 'intro') {
+    later(() => document.getElementById('discoverButton').classList.add('visible'), 1500);
+  }
+
+  if (id === 'cover') {
+    later(() => document.getElementById('advanceButton').classList.add('visible'), 1000);
+  }
+
+  if (id === 'letter') {
+    const title = document.getElementById('letterTitle');
+    const text = document.getElementById('letterText');
+    const next = document.getElementById('letterNext');
+
+    title.classList.remove('reveal');
+    text.classList.remove('reveal');
+    next.classList.remove('visible');
+
+    later(() => title.classList.add('reveal'), 500);
+    later(() => text.classList.add('reveal'), 1000);
+    later(() => next.classList.add('visible'), 2500);
+  }
+
   window.scrollTo(0,0);
 }
 
@@ -651,11 +852,12 @@ function updateNav() {
   const next = document.getElementById('nextButton');
 
   back.classList.toggle('hidden', current === 'intro');
-  next.classList.toggle('hidden',
-    current === 'intro' || current === 'cover' ||
-    current === 'letter' || current === 'puzzle' ||
-    current === 'raffle'
-  );
+
+  next.classList.toggle('hidden', current !== 'puzzle');
+
+  if (current === 'puzzle') {
+    next.disabled = !progress[selectedDay]?.solved;
+  }
 }
 
 function goBack() {
@@ -667,16 +869,25 @@ function goBack() {
 }
 
 function goForward() {
-  if (current === 'calendar') return;
+  if (current !== 'puzzle') return;
+  if (!progress[selectedDay]?.solved) return;
+
+  if (SPECIAL_DAYS.includes(selectedDay)) {
+    openRaffle();
+  } else {
+    go('calendar');
+  }
 }
 
 /* CALENDARIO */
+
 function buildCalendar() {
   const grid = document.getElementById('calendarGrid');
   grid.innerHTML = '';
 
   for (let day=1; day<=24; day++) {
     const button = document.createElement('button');
+
     button.className = 'day-hotspot';
     button.setAttribute('aria-label','Apri il giorno '+day);
 
@@ -686,29 +897,39 @@ function buildCalendar() {
     const check = document.createElement('span');
     check.className = 'day-check';
     check.textContent = '✓';
+
     button.appendChild(check);
 
     button.addEventListener('click', () => openDay(day));
+
     grid.appendChild(button);
   }
 }
 
 function openDay(day) {
   selectedDay = day;
+
   document.getElementById('puzzleCategory').textContent =
     CATEGORIES[(day-1)%3];
+
   document.getElementById('puzzleTitle').textContent =
     'La sfida del '+day+' dicembre';
+
   document.getElementById('puzzleQuestion').textContent =
     'Qui inseriremo il vero enigma del giorno. Per ora puoi usare “Simula soluzione” per provare il percorso.';
+
   document.getElementById('answer').value = '';
+
   document.getElementById('feedback').textContent =
     progress[day]?.solved ? 'Sfida già completata.' : '';
+
+  updateNav();
   go('puzzle');
 }
 
 function checkAnswer() {
   const value = document.getElementById('answer').value.trim();
+
   document.getElementById('feedback').textContent = value
     ? 'non ti affaffolare, ritenta.'
     : 'Scrivi la tua risposta e riprova.';
@@ -717,44 +938,50 @@ function checkAnswer() {
 function simulateSolve() {
   progress[selectedDay] ??= {};
   progress[selectedDay].solved = true;
+
   save();
   buildCalendar();
 
   document.getElementById('feedback').textContent =
     'La tua intelligenza è sexy ✦';
 
-  setTimeout(() => {
-    if (SPECIAL_DAYS.includes(selectedDay)) {
-      openRaffle();
-    } else {
-      go('calendar');
-    }
+  updateNav();
+
+  later(() => {
+    goForward();
   }, 1100);
 }
 
-/* NEVE: GENERATA VIA CODICE */
-function createSnow(containerId, count=35) {
+/* NEVE: PARTICELLE TONDE, SENZA EMOJI */
+
+function createSnow(containerId, count=40) {
   const container = document.getElementById(containerId);
   container.innerHTML = '';
 
   for (let i=0; i<count; i++) {
-    const flake = document.createElement('span');
-    flake.className = 'snowflake';
-    flake.textContent = Math.random() > .5 ? '•' : '❄';
-    flake.style.setProperty('--left',Math.random()*100+'%');
-    flake.style.setProperty('--size',(5+Math.random()*10)+'px');
-    flake.style.setProperty('--opacity',(.3+Math.random()*.55));
-    flake.style.setProperty('--duration',(8+Math.random()*12)+'s');
-    flake.style.setProperty('--delay',(-Math.random()*18)+'s');
-    flake.style.setProperty('--drift',(Math.random()*100-50)+'px');
-    container.appendChild(flake);
+    const dot = document.createElement('span');
+
+    dot.className = 'snow-dot';
+
+    const size = 2 + Math.random()*4;
+
+    dot.style.setProperty('--left',Math.random()*100+'%');
+    dot.style.setProperty('--size',size+'px');
+    dot.style.setProperty('--opacity',(.25+Math.random()*.5));
+    dot.style.setProperty('--duration',(9+Math.random()*13)+'s');
+    dot.style.setProperty('--delay',(-Math.random()*20)+'s');
+    dot.style.setProperty('--drift',(Math.random()*50-25)+'px');
+
+    container.appendChild(dot);
   }
 }
 
-/* ESTRAZIONE */
+/* LOTTERIA */
+
 function openRaffle() {
   chosenTicket = null;
   prizeIndex = null;
+
   buildTickets();
   go('raffle');
 }
@@ -767,23 +994,28 @@ function buildTickets() {
 
   for (let i=0; i<5; i++) {
     const button = document.createElement('button');
-    button.className = 'ticket-hotspot';
-    button.setAttribute('aria-label','Scegli il ticket '+(i+1));
 
-    if (savedPrize !== undefined) {
+    button.className = 'ticket-hotspot';
+    button.setAttribute('aria-label','Scegli il biglietto '+(i+1));
+
+    if (savedPrize === undefined) {
+      button.addEventListener('click', () => chooseTicket(i,button));
+    } else {
       button.disabled = true;
+
       if (i === progress[selectedDay].ticket) {
         button.classList.add('chosen');
       }
-    } else {
-      button.addEventListener('click', () => chooseTicket(i,button));
     }
+
     grid.appendChild(button);
+
+    later(() => button.classList.add('visible'), 150+i*400);
   }
 
   if (savedPrize !== undefined) {
     prizeIndex = savedPrize;
-    setTimeout(() => showPrize(savedPrize), 500);
+    later(() => showPrize(savedPrize), 2400);
   }
 }
 
@@ -801,16 +1033,19 @@ function chooseTicket(ticket, element) {
   if (available.length === 0) {
     document.getElementById('prizeText').textContent =
       'Tutte e cinque le sorprese sono già state estratte!';
+
     document.getElementById('prizeReveal').classList.add('show');
     return;
   }
 
   chosenTicket = ticket;
+
   prizeIndex = available[Math.floor(Math.random()*available.length)];
 
   progress[selectedDay] ??= {};
   progress[selectedDay].ticket = ticket;
   progress[selectedDay].prizeIndex = prizeIndex;
+
   save();
 
   document.querySelectorAll('.ticket-hotspot').forEach((item,i) => {
@@ -821,7 +1056,8 @@ function chooseTicket(ticket, element) {
   });
 
   element.classList.add('chosen');
-  setTimeout(() => showPrize(prizeIndex), 900);
+
+  later(() => showPrize(prizeIndex), 1000);
 }
 
 function showPrize(index) {
@@ -831,20 +1067,22 @@ function showPrize(index) {
 
 function closePrize() {
   document.getElementById('prizeReveal').classList.remove('show');
-  go('calendar');
+  go('raffle');
 }
 
 /* INIZIALIZZAZIONE */
+
 buildCalendar();
-createSnow('calendarSnow',38);
-createSnow('raffleSnow',32);
+
+createSnow('calendarSnow',40);
+createSnow('raffleSnow',35);
+
 updateNav();
 
-/* RISPETTA IL TASTO INDIETRO DEL BROWSER */
-window.addEventListener('popstate', () => {
-  goBack();
-});
-history.pushState({page:'intro'},'','#intro');
+later(() => {
+  document.getElementById('discoverButton').classList.add('visible');
+},1500);
+
 </script>
 
 </body>
