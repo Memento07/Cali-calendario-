@@ -3,309 +3,261 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Calia Limited Edition · Calendario dell'Avvento</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calia Limited Edition · Natale 2026</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Great+Vibes&display=swap');
 
 :root{
-  --cream:#f4e8cc;
-  --paper:#ead8b5;
-  --red:#84352d;
-  --green:#294638;
-  --gold:#b58a45;
+  --cream:#f6e8c9;
+  --paper:#ead4a8;
+  --red:#963b2e;
+  --green:#294c3c;
+  --gold:#bd9149;
   --ink:#38291f;
 }
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{
   margin:0;
   min-height:100vh;
+  background:#243c31;
   color:var(--ink);
   font-family:'Cormorant Garamond',serif;
-  background:#24382e;
 }
 button{font:inherit;cursor:pointer}
-.screen{
-  display:none;
-  min-height:100vh;
-  width:100%;
-  position:relative;
-  overflow:hidden;
-  background-size:cover;
-  background-position:center;
-  background-repeat:no-repeat;
-}
+.screen{display:none;min-height:100vh;position:relative;overflow:hidden}
 .screen.active{display:flex}
-.screen::before{
+.screen:before{
   content:"";
-  position:absolute;
-  inset:0;
-  background:linear-gradient(90deg,rgba(30,22,15,.10),rgba(30,22,15,.24));
+  position:absolute;inset:0;
   pointer-events:none;
+  background:linear-gradient(180deg,rgba(20,25,18,.10),rgba(20,25,18,.24));
 }
-.content{
-  position:relative;
-  z-index:1;
-  width:min(100%,1000px);
-  margin:auto;
-  padding:28px 20px;
-}
-.ornament{
-  color:var(--gold);
-  letter-spacing:5px;
-  font-size:17px;
-  text-align:center;
-}
-h1,h2,h3,p{margin-top:0}
-h1,h2,h3{
-  font-family:'Playfair Display',serif;
-  font-weight:600;
-}
+.content{position:relative;z-index:1;width:100%;margin:auto;padding:22px}
+h1,h2,h3{font-family:'Playfair Display',serif}
 .script{font-family:'Great Vibes',cursive}
-.vintage-panel{
-  background:rgba(244,232,204,.91);
-  border:1px solid #a77e47;
-  outline:1px solid rgba(244,232,204,.65);
-  outline-offset:5px;
-  box-shadow:0 12px 35px rgba(27,20,13,.28);
+.ornament{color:var(--gold);letter-spacing:7px;text-align:center}
+.btn{
+  border:1px solid #d5b879;
+  background:var(--red);color:#fff1d5;
+  padding:13px 24px;
+  font-family:'Playfair Display',serif;
+  letter-spacing:1.5px;text-transform:uppercase;
+  font-size:13px;
+  box-shadow:0 4px 0 #59271f;
+  transition:.2s;
+}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.btn.green{background:var(--green);box-shadow:0 4px 0 #182c22}
+.btn.gold{background:#a27b3d;box-shadow:0 4px 0 #68491f}
+.back{
+  color:#fff1d5;background:rgba(35,47,37,.7);
+  border:1px solid rgba(237,213,167,.7);
+  padding:9px 16px;font-size:17px;
+  text-shadow:0 1px 3px #24170e;
+}
+.panel{
+  background:rgba(246,232,201,.94);
+  border:2px solid #a87b42;
+  outline:1px solid rgba(255,239,204,.7);
+  outline-offset:4px;
+  box-shadow:0 12px 35px rgba(20,15,10,.35);
   padding:clamp(22px,5vw,42px);
   position:relative;
 }
-.vintage-panel::after{
-  content:"✦";
-  position:absolute;
-  right:13px;
-  bottom:8px;
-  color:var(--gold);
-  font-size:19px;
+.panel:before,.panel:after{
+  content:"✦";position:absolute;color:var(--gold);font-size:20px
 }
-.btn{
-  display:inline-block;
-  border:1px solid #d5b879;
-  background:var(--red);
-  color:#fff1d5;
-  padding:12px 25px;
-  letter-spacing:2px;
-  text-transform:uppercase;
-  font-family:'Playfair Display',serif;
-  font-size:13px;
-  box-shadow:0 4px 0 #51251f;
-  transition:.2s;
-}
-.btn:hover{transform:translateY(-2px);filter:brightness(1.12)}
-.btn.green{background:var(--green);box-shadow:0 4px 0 #172b21}
-.btn.gold{background:#9b7438;box-shadow:0 4px 0 #63451f}
-.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
-.back{
-  border:0;background:transparent;color:var(--cream);
-  text-shadow:0 2px 4px #25190f;
-  font-size:18px;padding:10px 0;
-}
-.small-note{font-size:15px;font-style:italic;opacity:.85}
+.panel:before{top:8px;left:12px}
+.panel:after{bottom:8px;right:12px}
 .center{text-align:center}
+.hidden{display:none!important}
 
-/* COPERTINA */
+/* COPERTINA: la prima immagine è la scenografia */
 #cover{
-  background-image:url('assets/copertina.png');
+  background:#d9b77d url('assets/copertina.png') center center / cover no-repeat;
 }
 .cover-content{
-  min-height:100vh;
-  display:flex;
-  align-items:flex-end;
-  justify-content:center;
-  padding:30px 18px 7vh;
+  min-height:100vh;display:flex;align-items:flex-end;
+  justify-content:center;padding-bottom:7vh;
 }
-.cover-title{
-  width:min(92%,560px);
+.cover-card{
+  width:min(92%,570px);
   text-align:center;
-  padding:20px 24px 24px;
-  background:rgba(244,232,204,.88);
-  border:1px solid #b58a45;
-  box-shadow:0 8px 30px rgba(30,20,10,.22);
+  padding:20px 20px 24px;
+  background:rgba(246,232,201,.93);
+  border:2px solid var(--gold);
+  box-shadow:0 8px 30px rgba(35,20,10,.3);
 }
-.cover-title h1{
-  color:var(--red);
-  font-size:clamp(27px,6vw,48px);
-  line-height:1.05;
-  margin:0 0 3px;
-  letter-spacing:2px;
+.cover-card h1{
+  color:var(--red);font-size:clamp(27px,6vw,43px);
+  line-height:1.05;margin:5px 0;
 }
-.cover-title .edition{
-  font-family:'Great Vibes',cursive;
-  font-size:clamp(25px,5vw,38px);
-  color:var(--green);
-  margin-bottom:9px;
+.cover-card .edition{
+  font-family:'Great Vibes',cursive;color:var(--green);
+  font-size:clamp(27px,5vw,39px);margin:0 0 7px;
 }
-.cover-title p{font-size:19px;margin:0 0 17px}
+.cover-card p{font-size:20px;margin:0 0 17px}
 
 /* LETTERA */
 #letter{
-  background-image:url('assets/copertina.png');
+  background:#b68a51 url('assets/copertina.png') center / cover no-repeat;
 }
 .letter-content{max-width:760px}
-.letter-panel{
-  background:rgba(244,232,204,.94);
-  padding:clamp(25px,6vw,52px);
-  border:2px solid #a77e47;
-  box-shadow:0 10px 35px rgba(20,15,10,.3);
-  position:relative;
-}
+.letter-panel{padding:clamp(24px,6vw,48px)}
 .letter-panel h2{
-  text-align:center;color:var(--red);
-  font-size:clamp(30px,6vw,43px);
-  margin-bottom:5px;
+  color:var(--red);font-size:clamp(31px,6vw,44px);
+  text-align:center;margin:5px 0;
 }
-.letter-panel .salutation{
-  text-align:center;color:var(--green);
-  font-size:23px;font-style:italic;margin-bottom:25px;
+.salutation{
+  color:var(--green);text-align:center;
+  font-size:24px;font-style:italic;margin-bottom:24px;
 }
-.letter-panel p{
-  font-size:clamp(18px,3vw,21px);
-  line-height:1.5;margin-bottom:15px;
-}
+.letter-panel p{font-size:clamp(18px,3vw,21px);line-height:1.48;margin:0 0 14px}
 .signature{
-  font-family:'Great Vibes',cursive;
-  color:var(--red);font-size:34px;text-align:right;margin-top:24px;
+  font-family:'Great Vibes',cursive;color:var(--red);
+  text-align:right;font-size:36px;margin:20px 0;
 }
 
-/* CALENDARIO */
+/* CALENDARIO: immagine della casetta come sfondo */
 #calendar{
-  background-image:url('assets/calendario.png');
+  background:#8b9b89 url('assets/calendario.png') center 48% / 100% 145% no-repeat;
 }
-.calendar-content{max-width:1000px}
+.calendar-content{max-width:850px;padding-top:24px}
 .calendar-heading{
-  text-align:center;
-  color:#fff0d2;
-  text-shadow:0 2px 6px #302016;
-  margin-bottom:18px;
+  text-align:center;color:#fff0d2;
+  text-shadow:0 2px 6px #302016;margin-bottom:15px;
 }
-.calendar-heading h2{
-  font-size:clamp(29px,6vw,45px);
-  margin:0;
-}
-.calendar-heading p{font-size:19px;margin:4px 0 0}
-.days{
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:10px;
-  max-width:760px;
+.calendar-heading h2{font-size:clamp(30px,6vw,43px);margin:0}
+.calendar-heading p{font-size:19px;margin:4px 0}
+.door-grid{
+  width:min(78%,600px);
   margin:0 auto;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  grid-template-rows:repeat(6,1fr);
+  gap:clamp(5px,1.3vw,11px);
+  aspect-ratio:1.06 / 1;
+  padding:0;
 }
-.day{
-  aspect-ratio:1/1;
-  border:2px solid #b58a45;
-  background:rgba(239,222,185,.94);
-  color:var(--red);
-  box-shadow:0 4px 0 rgba(68,39,23,.55);
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  transition:.2s;
-  position:relative;
+.door{
+  border:2px solid #9a713d;
+  background:rgba(243,224,184,.91);
+  color:#79372b;
+  box-shadow:0 3px 0 rgba(53,34,19,.65);
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  position:relative;transition:.18s;
+  min-width:0;min-height:0;
 }
-.day:hover{transform:translateY(-3px);background:#fff0d2}
-.day .number{
-  font-family:'Playfair Display',serif;
-  font-size:clamp(25px,5vw,38px);
-  line-height:1;
+.door:hover{transform:scale(1.04);background:#fff0d2;z-index:2}
+.door:nth-child(4n+2),.door:nth-child(4n+3){
+  background:rgba(226,211,167,.93);color:#31513d;
 }
-.day .day-label{
-  font-size:12px;letter-spacing:1px;text-transform:uppercase;margin-top:5px;
+.door.special{border:2px dashed #a33c2f}
+.door .num{font-family:'Playfair Display',serif;font-size:clamp(18px,4vw,29px);line-height:1}
+.door .mini{font-size:clamp(9px,2vw,12px);margin-top:3px;letter-spacing:.5px}
+.door.done:after{
+  content:"✓";position:absolute;right:4px;top:2px;
+  color:#31513d;font-size:15px;font-weight:bold;
 }
-.day.special{background:#d8c18d;color:#713127}
-.day.special::after{
-  content:"✦";position:absolute;top:5px;right:8px;color:#98702e;
-}
-.calendar-footer{
+.calendar-note{
   text-align:center;color:#fff0d2;
   text-shadow:0 2px 5px #25190f;
-  margin-top:17px;font-size:17px;
+  font-size:18px;margin:16px 0 12px;
 }
 
 /* ENIGMI */
 #puzzle{
-  background-image:url('assets/calendario.png');
+  background:#7e8d77 url('assets/calendario.png') center / cover fixed;
 }
 .puzzle-content{max-width:720px}
-.puzzle-panel{
-  background:rgba(244,232,204,.95);
-  border:2px solid #a77e47;
-  padding:clamp(22px,5vw,42px);
-  box-shadow:0 10px 35px rgba(20,15,10,.3);
-  text-align:center;
+.puzzle-panel{text-align:center}
+.puzzle-panel h2{
+  color:var(--red);font-size:clamp(30px,6vw,42px);margin:7px 0
 }
-.puzzle-panel h2{color:var(--red);font-size:clamp(29px,5vw,40px);margin-bottom:5px}
 .puzzle-category{
-  color:var(--green);letter-spacing:2px;text-transform:uppercase;font-size:14px;
+  color:var(--green);letter-spacing:2px;
+  text-transform:uppercase;font-size:15px;
+}
+.test-label{
+  display:inline-block;border:1px dashed var(--red);
+  color:var(--red);padding:6px 12px;
+  letter-spacing:1px;font-size:13px;margin:14px 0;
 }
 .puzzle-panel p{font-size:20px;line-height:1.45}
-.test-stamp{
-  display:inline-block;border:1px dashed var(--red);color:var(--red);
-  padding:6px 12px;font-size:13px;letter-spacing:1px;margin:10px 0 20px;
+.answer{
+  width:min(100%,360px);padding:12px;
+  border:1px solid #a77b43;background:#fff8e8;
+  font:19px 'Cormorant Garamond',serif;
+  margin:8px auto;
 }
-.feedback{min-height:30px;font-size:19px;color:var(--red);font-weight:600}
-.puzzle-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.feedback{min-height:34px;color:var(--red);font-size:19px;font-weight:600}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
 
 /* LOTTERIA */
 #lottery{
-  background-image:url('assets/biglietti.png');
+  background:#329b86 url('assets/biglietti.png') center / cover no-repeat;
 }
 .lottery-content{max-width:850px}
-.lottery-panel{
-  background:rgba(244,232,204,.94);
-  border:2px solid #a77e47;
-  padding:clamp(20px,5vw,38px);
-  text-align:center;
-  box-shadow:0 10px 35px rgba(20,15,10,.3);
+.lottery-panel{text-align:center}
+.lottery-panel h2{
+  color:var(--red);font-size:clamp(31px,6vw,45px);margin:5px 0
 }
-.lottery-panel h2{font-size:clamp(30px,6vw,43px);color:var(--red);margin-bottom:5px}
+.lottery-panel>p{font-size:20px}
 .ticket-grid{
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:12px;margin:25px 0;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:13px;margin:24px auto;max-width:620px;
 }
 .ticket{
-  min-height:125px;
-  border:2px dashed #a77e47;
-  background:linear-gradient(145deg,#f6e8c9,#dfc99e);
-  color:var(--red);
-  padding:12px 5px;
-  display:flex;flex-direction:column;justify-content:center;align-items:center;
-  box-shadow:0 4px 0 #b79b6a;
+  min-height:118px;padding:12px 8px;
+  border:3px double #315b4a;
+  outline:1px dashed #a33d30;outline-offset:-7px;
+  background:rgba(246,232,201,.96);
+  color:var(--green);
+  box-shadow:0 5px 0 rgba(47,44,28,.4);
   transition:.2s;
 }
-.ticket:hover:not(:disabled){transform:rotate(-2deg) translateY(-3px)}
-.ticket .ticket-star{font-size:28px}
-.ticket .ticket-word{font-family:'Playfair Display',serif;letter-spacing:2px}
-.ticket:disabled{opacity:.5;cursor:default}
+.ticket:hover:not(:disabled){transform:rotate(-1.5deg) translateY(-3px)}
+.ticket .ticket-star{font-size:25px;color:var(--red)}
+.ticket .ticket-word{
+  display:block;font-family:'Playfair Display',serif;
+  letter-spacing:2px;font-size:17px;margin-top:4px
+}
+.ticket:disabled{opacity:.55;cursor:default}
 .prize-reveal{
-  display:none;
-  border:1px solid var(--gold);
-  background:rgba(255,247,226,.8);
-  padding:22px;margin-top:20px;
+  display:none;margin:20px auto;padding:22px;
+  border:2px dashed var(--gold);
+  background:rgba(255,247,226,.9);max-width:560px
 }
 .prize-reveal.show{display:block}
-.prize-reveal h3{color:var(--green);font-size:27px}
+.prize-reveal h3{color:var(--green);font-size:29px;margin:5px}
 .prize-reveal p{font-size:21px;line-height:1.4}
-.remaining{font-size:15px;font-style:italic}
-.hidden{display:none!important}
+.remaining{font-size:16px!important;font-style:italic}
 
-@media(max-width:520px){
-  .content{padding:18px 13px}
-  .days{gap:7px}
-  .day .day-label{font-size:10px}
-  .ticket-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .ticket{min-height:105px}
+/* MOBILE */
+@media(max-width:600px){
+  .content{padding:16px 12px}
+  #cover{background-position:38% center}
   .cover-content{padding-bottom:5vh}
+  .cover-card{width:94%}
+  #calendar{background-size:100% 132%;background-position:center 48%}
+  .door-grid{width:82%;gap:5px;aspect-ratio:1.03/1}
+  .door{border-width:1.5px}
+  .door .mini{font-size:9px}
+  .calendar-heading{margin-bottom:10px}
+  .calendar-note{font-size:16px;margin:10px 0}
+  .ticket-grid{gap:10px}
+  .ticket{min-height:105px}
 }
 </style>
 </head>
 <body>
 
-<!-- COPERTINA -->
 <section id="cover" class="screen active">
   <div class="content cover-content">
-    <div class="cover-title">
+    <div class="cover-card">
       <div class="ornament">✦ ❄ ✦ ❄ ✦</div>
       <h1>CALENDARIO DELL’AVVENTO</h1>
       <div class="edition">Calia Limited Edition</div>
@@ -315,10 +267,9 @@ h1,h2,h3{
   </div>
 </section>
 
-<!-- LETTERA -->
 <section id="letter" class="screen">
   <div class="content letter-content">
-    <div class="letter-panel">
+    <div class="panel letter-panel">
       <div class="ornament">❧ ✦ ❧</div>
       <h2>Una lettera per te</h2>
       <div class="salutation">Alla mia investigatrice preferita,</div>
@@ -331,13 +282,12 @@ h1,h2,h3{
         <button class="btn green" onclick="showScreen('calendar')">Entra nel calendario ✦</button>
       </div>
     </div>
-    <div class="center">
+    <div class="center" style="margin-top:18px">
       <button class="back" onclick="showScreen('cover')">← Torna alla copertina</button>
     </div>
   </div>
 </section>
 
-<!-- CALENDARIO -->
 <section id="calendar" class="screen">
   <div class="content calendar-content">
     <div class="calendar-heading">
@@ -345,48 +295,46 @@ h1,h2,h3{
       <h2>Il nostro dicembre</h2>
       <p>Ventiquattro caselle, una piccola avventura al giorno</p>
     </div>
-    <div id="days" class="days"></div>
-    <div class="calendar-footer">Scegli una casella e lascia che la magia abbia inizio.</div>
+    <div id="doorGrid" class="door-grid"></div>
+    <div class="calendar-note">Scegli una casella e scopri cosa ti aspetta ✦</div>
     <div class="center">
       <button class="back" onclick="showScreen('letter')">← Torna alla lettera</button>
     </div>
   </div>
 </section>
 
-<!-- ENIGMA / PROVA TECNICA -->
 <section id="puzzle" class="screen">
   <div class="content puzzle-content">
-    <div class="puzzle-panel">
-      <div class="ornament">✦ ❄ ✦</div>
+    <div class="panel puzzle-panel">
+      <div class="ornament">❧ ✦ ❧</div>
       <div id="puzzleDate" class="puzzle-category"></div>
-      <h2 id="puzzleTitle">Una nuova sfida</h2>
+      <h2 id="puzzleTitle">La sfida del giorno</h2>
       <div id="puzzleCategory" class="puzzle-category"></div>
-      <div class="test-stamp">EDIZIONE DI PROVA · TEST INTERATTIVO</div>
+      <div class="test-label">PROVA TECNICA · VERSIONE DI TEST</div>
       <p id="puzzleDescription"></p>
-      <p class="small-note">Questa è una schermata dimostrativa: gli enigmi definitivi verranno inseriti nella prossima versione.</p>
+      <p class="small-note">Questa è una prova per verificare il funzionamento del calendario. Gli enigmi definitivi saranno inseriti successivamente.</p>
       <div id="puzzleFeedback" class="feedback"></div>
-      <div class="puzzle-actions">
+      <div class="actions">
         <button class="btn green" onclick="completePuzzle()">Completa la prova</button>
         <button class="btn gold" onclick="showScreen('calendar')">Torna alle caselle</button>
       </div>
       <div id="lotteryPrompt" class="hidden">
-        <p>Hai superato la prova! Oggi c'è anche una sorpresa speciale...</p>
-        <button class="btn" onclick="openLottery()">Vai alla lotteria ✦</button>
+        <p>Una sorpresa speciale ti aspetta oggi!</p>
+        <button class="btn" onclick="openLottery()">Scopri la lotteria ✦</button>
       </div>
     </div>
-    <div class="center">
+    <div class="center" style="margin-top:18px">
       <button class="back" onclick="showScreen('calendar')">← Torna al calendario</button>
     </div>
   </div>
 </section>
 
-<!-- LOTTERIA -->
 <section id="lottery" class="screen">
   <div class="content lottery-content">
-    <div class="lottery-panel">
+    <div class="panel lottery-panel">
       <div class="ornament">❧ ✦ ❧</div>
       <h2>La lotteria di Natale</h2>
-      <p id="lotteryIntro" style="font-size:20px">Scegli un biglietto e scopri la tua sorpresa.</p>
+      <p id="lotteryIntro">Scegli un biglietto e scopri la tua sorpresa.</p>
       <div id="ticketGrid" class="ticket-grid"></div>
       <div id="prizeReveal" class="prize-reveal">
         <div class="ornament">✦ ❄ ✦</div>
@@ -396,19 +344,20 @@ h1,h2,h3{
       <p id="remainingPrizes" class="remaining"></p>
       <button class="btn green" onclick="showScreen('calendar')">Torna al calendario</button>
     </div>
-    <div class="center">
+    <div class="center" style="margin-top:18px">
       <button class="back" onclick="showScreen('calendar')">← Torna alle caselle</button>
     </div>
   </div>
 </section>
 
 <script>
-const SPECIAL_DAYS = [6,12,13,19,20];
+const SPECIAL_DAYS=[6,12,13,19,20];
+const CATEGORIES=["Murdoku","Professor Layton","Cariotipo"];
 
-const prizes = [
+const PRIZES=[
   {
     title:"Un enigma in due",
-    text:"Una sfida tutta da risolvere insieme. Questa volta saremo una squadra: due investigatrici, un solo mistero."
+    text:"Una sfida tutta da risolvere insieme: due investigatrici, un solo mistero."
   },
   {
     title:"Coloriamo insieme",
@@ -428,60 +377,54 @@ const prizes = [
   }
 ];
 
-const categories = ["Murdoku","Professor Layton","Cariotipo"];
-
-let currentDay = 1;
-let lotteryDay = null;
-let state = loadState();
+const STORAGE_KEY="calia-advent-2026";
+let state=loadState();
+let currentDay=1;
 
 function loadState(){
   try{
-    return JSON.parse(localStorage.getItem("calia-advent-2026")) || {
-      completed:[],
-      lotteries:{},
-      prizeOrder:[]
-    };
-  }catch(e){
-    return {completed:[],lotteries:{},prizeOrder:[]};
-  }
+    const saved=JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if(saved && Array.isArray(saved.completed) && saved.lotteries) return saved;
+  }catch(error){}
+  return {completed:[],lotteries:{},prizeOrder:[]};
 }
 
 function saveState(){
-  localStorage.setItem("calia-advent-2026",JSON.stringify(state));
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(state));
 }
 
 function showScreen(id){
-  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+  document.querySelectorAll(".screen").forEach(screen=>screen.classList.remove("active"));
   document.getElementById(id).classList.add("active");
   window.scrollTo(0,0);
 }
 
 function buildCalendar(){
-  const container=document.getElementById("days");
-  container.innerHTML="";
+  const grid=document.getElementById("doorGrid");
+  grid.innerHTML="";
   for(let day=1;day<=24;day++){
     const button=document.createElement("button");
-    button.className="day"+(SPECIAL_DAYS.includes(day)?" special":"");
     const done=state.completed.includes(day);
+    button.className="door"+(SPECIAL_DAYS.includes(day)?" special":"")+(done?" done":"");
     button.innerHTML=
-      '<span class="number">'+day+'</span>'+
-      '<span class="day-label">'+(done?"Completata":"Dicembre")+'</span>';
+      '<span class="num">'+day+'</span>'+
+      '<span class="mini">'+(done?"COMPLETATA":"DICEMBRE")+'</span>';
     button.setAttribute("aria-label","Apri la casella "+day);
     button.addEventListener("click",()=>openDay(day));
-    container.appendChild(button);
+    grid.appendChild(button);
   }
 }
 
 function openDay(day){
   currentDay=day;
-  const category=categories[(day-1)%3];
   document.getElementById("puzzleDate").textContent="Casella "+day+" · Dicembre 2026";
   document.getElementById("puzzleTitle").textContent="La sfida del giorno";
-  document.getElementById("puzzleCategory").textContent=category;
+  document.getElementById("puzzleCategory").textContent=CATEGORIES[(day-1)%3];
   document.getElementById("puzzleDescription").textContent=
-    "Benvenuta nella prova tecnica della casella "+day+". Qui testeremo il funzionamento degli enigmi, la navigazione e il salvataggio dei progressi. La versione definitiva conterrà la sfida completa.";
-  document.getElementById("puzzleFeedback").textContent="";
-  document.getElementById("lotteryPrompt").classList.add("hidden");
+    "Benvenuta nella prova tecnica della casella "+day+". Qui testeremo il percorso di gioco, il completamento della sfida e il ritorno al calendario. Il rompicapo definitivo verrà inserito nella versione successiva.";
+  document.getElementById("puzzleFeedback").textContent=
+    state.completed.includes(day)?"Questa prova è già stata completata. Puoi ripeterla!":"";
+  document.getElementById("lotteryPrompt").classList.toggle("hidden",!SPECIAL_DAYS.includes(day));
   showScreen("puzzle");
 }
 
@@ -495,8 +438,8 @@ function completePuzzle(){
   buildCalendar();
 }
 
-function shuffle(array){
-  const copy=[...array];
+function shuffle(items){
+  const copy=[...items];
   for(let i=copy.length-1;i>0;i--){
     const j=Math.floor(Math.random()*(i+1));
     [copy[i],copy[j]]=[copy[j],copy[i]];
@@ -512,58 +455,60 @@ function ensurePrizeOrder(){
 }
 
 function openLottery(){
-  lotteryDay=currentDay;
-  ensurePrizeOrder();
+  if(!SPECIAL_DAYS.includes(currentDay))return;
   showScreen("lottery");
   renderLottery();
 }
 
 function renderLottery(){
+  ensurePrizeOrder();
   const grid=document.getElementById("ticketGrid");
   const reveal=document.getElementById("prizeReveal");
   const intro=document.getElementById("lotteryIntro");
-  const existing=state.lotteries[lotteryDay];
+  const existing=state.lotteries[String(currentDay)];
 
   grid.innerHTML="";
   reveal.classList.remove("show");
 
   if(existing){
-    intro.textContent="Hai già scelto il tuo biglietto per il giorno "+lotteryDay+".";
+    intro.textContent="Il biglietto di questa giornata è già stato aperto.";
     showPrize(existing.prizeIndex);
     for(let i=0;i<5;i++){
-      const b=document.createElement("button");
-      b.className="ticket";
-      b.disabled=true;
-      b.innerHTML='<span class="ticket-star">✦</span><span class="ticket-word">SCELTO</span>';
-      grid.appendChild(b);
+      const ticket=document.createElement("button");
+      ticket.className="ticket";
+      ticket.disabled=true;
+      ticket.innerHTML='<span class="ticket-star">✦</span><span class="ticket-word">BIGLIETTO</span>';
+      grid.appendChild(ticket);
     }
     updateRemaining();
     return;
   }
 
-  intro.textContent="Scegli uno dei biglietti: la sorpresa sarà tutta da scoprire.";
-  const available=state.prizeOrder.filter(index=>
-    !Object.values(state.lotteries).some(entry=>entry.prizeIndex===index)
-  );
+  intro.textContent="Scegli un biglietto: la sorpresa si rivelerà soltanto dopo averlo aperto.";
+  const used=Object.values(state.lotteries).map(entry=>entry.prizeIndex);
+  const available=state.prizeOrder.filter(index=>!used.includes(index));
 
   for(let i=0;i<5;i++){
-    const b=document.createElement("button");
-    b.className="ticket";
-    b.innerHTML='<span class="ticket-star">✦</span><span class="ticket-word">APRIMI</span><span>❄</span>';
-    b.addEventListener("click",()=>{
-      if(!available.length)return;
-      const chosen=available[Math.floor(Math.random()*available.length)];
-      state.lotteries[lotteryDay]={prizeIndex:chosen,ticket:i};
+    const ticket=document.createElement("button");
+    ticket.className="ticket";
+    ticket.innerHTML='<span class="ticket-star">✦ ❄ ✦</span><span class="ticket-word">APRIMI</span><span>Un regalo ti aspetta</span>';
+    ticket.addEventListener("click",()=>{
+      const stillAvailable=state.prizeOrder.filter(index=>
+        !Object.values(state.lotteries).some(entry=>entry.prizeIndex===index)
+      );
+      if(stillAvailable.length===0)return;
+      const selected=stillAvailable[Math.floor(Math.random()*stillAvailable.length)];
+      state.lotteries[String(currentDay)]={prizeIndex:selected,ticket:i};
       saveState();
       renderLottery();
     });
-    grid.appendChild(b);
+    grid.appendChild(ticket);
   }
   updateRemaining();
 }
 
 function showPrize(index){
-  const prize=prizes[index];
+  const prize=PRIZES[index];
   if(!prize)return;
   document.getElementById("prizeTitle").textContent=prize.title;
   document.getElementById("prizeText").textContent=prize.text;
@@ -572,9 +517,8 @@ function showPrize(index){
 
 function updateRemaining(){
   const used=Object.keys(state.lotteries).length;
-  const left=Math.max(0,5-used);
   document.getElementById("remainingPrizes").textContent=
-    "Sorprese ancora disponibili: "+left+" su 5";
+    "Sorprese ancora disponibili: "+Math.max(0,5-used)+" su 5";
 }
 
 buildCalendar();
